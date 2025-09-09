@@ -1,26 +1,41 @@
 package org.kleberson.model;
 
-import org.kleberson.interfaces.Atacante;
-import org.kleberson.interfaces.Defensor;
-import org.kleberson.interfaces.Magia;
+import org.kleberson.interfaces.*;
 
 public class Combate {
-    private Atacante atacante;
-    private Defensor defensor;
+    private Personagem atacante;
+    private Personagem defensor;
+    private Arma arma;
+    private Habilidade habilidade;
     private Magia magia;
 
-    public Combate(Atacante atacante, Defensor defensor, Magia magia) {
+    public Combate(Personagem atacante, Personagem defensor, Arma arma, Habilidade habilidade) {
+        this.atacante = atacante;
+        this.defensor = defensor;
+        this.arma = arma;
+        this.habilidade = habilidade;
+    }
+
+    public Combate(Personagem atacante, Personagem defensor, Magia magia) {
         this.atacante = atacante;
         this.defensor = defensor;
         this.magia = magia;
     }
 
-    public int realizarAtaque(){
-        int dano = atacante.atacar();
-        return defensor.defender(dano);
+    public int realizarAtaque () {
+        int danoBase = atacante.atacar() + arma.calcularDano();
+        if (habilidade.usarHabilidade (habilidade.getNome())){
+            danoBase += habilidade.efeito();
+            }
+        return defensor.receberDano(danoBase);
     }
 
-    public String usarMagia(String tipo){
+    public int realizarAtaqueMagico () {
+        int dano = atacante.atacar();
+        return defensor.receberDano(dano);
+    }
+
+    public String usarMagia (String tipo) {
         return magia.lancarMagia(tipo);
     }
 }
